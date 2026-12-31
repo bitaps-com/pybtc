@@ -97,6 +97,12 @@ def test_private_to_public_key():
         assert private_to_public_key("ceda1ae4286015d45ec5147fe3f63e9377ccd6d4e98bcf0847df9937da1944a411", pu)
     with pytest.raises(ValueError):
         private_to_public_key(3738)
+    with pytest.raises(ValueError):
+        private_to_public_key(b"\x01" * 31)
+    with pytest.raises(ValueError):
+        private_to_public_key(b"\x01" * 33)
+    with pytest.raises(ValueError):
+        private_to_public_key(bytearray(b"\x01" * 31))
     with pytest.raises(Exception):
         private_to_public_key("L49obCXV7fGz2YRzLCSJgeZBYmGeBbKPT7xiehUeYX2S4URkPFZQ")
 

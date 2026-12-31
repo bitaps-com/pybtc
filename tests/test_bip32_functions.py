@@ -211,7 +211,7 @@ def test_is_xpublic_key_valid():
                                 "SPJq6XXFvTB9PBeFdoF3TNCuVhVdXrKq8FW6tZx483TqaTSoWx3U88j") == True
     assert is_xpublic_key_valid(decode_base58("vpuc5SLqN2bLY4WeaDrysnR3zGUHGhrCXUiHVCUZ375FJCewRbejj3a3"
                                               "SPJq6XXFvTB9PBeFdoF3TNCuVhVdXrKq8FW6tZx483TqaTSoWx3U88j",
-                                              checksum=True)) == False
+                                              checksum=False)) == False
     assert is_xpublic_key_valid("qpub5SLqN2bLY4WeaDrysnR3zGUHGhrCXUiHVCUZ375FJCewRbejj3a3SPJq6XXFvTB9PBeFdoF3TNCuVhVdXrKq8FW6tZx483TqaTSoWx3U88j"
                                 ) == False
     assert is_xpublic_key_valid("") == False
@@ -400,3 +400,9 @@ def test_address_from_xkey_path():
     assert address_from_xkey_path(k,"m/2") == "bc1q2usrj3v56gj5xe9a65n9fs07ea0jekzp4cuxue"
     assert address_from_xkey_path(k,"m/2", address_type="P2SH_P2WPKH") == "39CPPBDqLvcAaEKr5sJoVHrDx4UTbuZHJ6"
     assert address_from_xkey_path(k,"m/2", address_type="P2PKH") == "18wgPdgUHfbWGZFu9cz7qhFwyxnYgubk32"
+
+def test_is_xprivate_key_valid_rejects_bad_checksum():
+    payload = bytes.fromhex("0488ade4" + "00" * 74)
+    invalid = encode_base58(payload + b"\x00\x00\x00\x00")
+    assert is_xprivate_key_valid(invalid) is False
+    assert is_xprivate_key_valid(encode_base58(payload, checksum=True)) is True

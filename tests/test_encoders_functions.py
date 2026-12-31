@@ -33,6 +33,16 @@ def test_decode_base58():
     with pytest.raises(Exception):
         decode_base58(876)
 
+
+def test_decode_base58_checksum_is_verified():
+    payload = bytes.fromhex("0488ade4" + "00" * 74)
+    invalid = encode_base58(payload + b"\x00\x00\x00\x00")
+    with pytest.raises(Exception):
+        decode_base58(invalid, checksum=True)
+    with pytest.raises(Exception):
+        decode_base58(invalid, hex=True, checksum=True)
+    assert decode_base58(encode_base58(payload, checksum=True), checksum=True) == payload
+
 def test_rebase_bits():
     assert rebase_5_to_8(rebase_8_to_5(b"1234567890")) == b"1234567890"
     assert rebase_5_to_8(rebase_32_to_5(rebase_5_to_32(rebase_8_to_5(b"1234567890")))) == b"1234567890"

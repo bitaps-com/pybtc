@@ -128,8 +128,8 @@ def private_to_public_key(private_key, compressed=True, hex=True):
                     raise ValueError("private key HEX or WIF invalid")
         else:
             raise ValueError("private key must be a bytes or WIF or hex encoded string")
-        if len(private_key) != 32:
-            raise ValueError("private key length invalid")
+    if len(private_key) != 32:
+        raise ValueError("private key length invalid")
     pub = __secp256k1_ec_pubkey_create__(private_key, bool(compressed))
     return pub.hex() if hex else pub
 
