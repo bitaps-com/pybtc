@@ -38,9 +38,8 @@ def decode_base58(s, hex = False, checksum = False, verify_checksum = False):
         raise ValueError("base58 string required")
     b = __decode_base58__(s)
     if checksum:
-        if verify_checksum:
-            if double_sha256(b[:-4])[:4] != b[-4:]:
-                raise Exception("invalid checksum")
+        if double_sha256(b[:-4])[:4] != b[-4:]:
+            raise ValueError("invalid checksum")
         return b[:-4].hex() if hex else b[:-4]
     return b.hex() if hex else b
 
